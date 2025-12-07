@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Музей игрушек "Мир игрушек"</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --dark-gray: #2d2d3a;
+            --medium-gray: #3a3a4a;
+            --light-gray: #4a4a5a;
+            --blue: #4dabf7;
+            --purple: #9c36b5;
+            --light-purple: #b684c2;
+            --accent: #ffd166;
+            --text-light: #f0f0f0;
+            --text-dark: #222;
+        }
+
+        body {
+            background-color: var(--dark-gray);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Шапка сайта */
+        header {
+            background: linear-gradient(135deg, var(--medium-gray), var(--light-gray));
+            color: var(--text-light);
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--blue);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            color: var(--blue);
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            padding: 8px 15px;
+            border-radius: 30px;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+            background-color: rgba(77, 171, 247, 0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Активная кнопка навигации */
+        nav a.active {
+            background-color: var(--blue);
+            color: var(--dark-gray);
+            font-weight: 700;
+        }
+
+        /* Основное содержание */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--blue);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--blue), var(--purple));
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(45, 45, 58, 0.9), rgba(45, 45, 58, 0.9)), url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            padding: 100px 0;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            color: var(--blue);
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: var(--text-light);
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, var(--blue), var(--purple));
+            color: var(--text-light);
+            padding: 14px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Описание музея */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            color: var(--light-purple);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border: 2px solid var(--light-gray);
+            height: 400px;
+            background: linear-gradient(45deg, var(--light-gray), var(--medium-gray));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blue);
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .about-image i {
+            font-size: 4rem;
+            color: var(--purple);
+            margin-bottom: 20px;
+        }
+
+        .about-image p {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .about-image .subtext {
+            font-size: 0.9rem;
+            color: var(--light-purple);
+        }
+
+        /* Услуги */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background: var(--medium-gray);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s;
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 4px solid var(--blue);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            border-top-color: var(--purple);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--blue);
+            margin-bottom: 20px;
+            transition: transform 0.3s, color 0.3s;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.2);
+            color: var(--purple);
+        }
+
+        .service-card h3 {
+            color: var(--light-purple);
+            margin-bottom: 15px;
+        }
+
+        /* Контакты */
+        .contact-content {
+            display: flex;
+            gap: 50px;
+        }
+
+        .contact-info {
+            flex: 1;
+            background: var(--medium-gray);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--light-gray);
+        }
+
+        .contact-info h3 {
+            color: var(--blue);
+            margin-bottom: 25px;
+            font-size: 1.6rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+
+        .contact-item:hover {
+            transform: translateX(10px);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--light-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--blue);
+            font-size: 1.3rem;
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover .contact-icon {
+            background-color: var(--blue);
+            color: var(--text-light);
+            transform: scale(1.1);
+        }
+
+        .contact-details h4 {
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .contact-details p {
+            color: #ccc;
+        }
+
+        .map {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            height: 400px;
+            background: linear-gradient(45deg, var(--light-gray), var(--medium-gray));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blue);
+            font-weight: 600;
+            border: 1px solid var(--light-gray);
+        }
+
+        /* Форма заявки */
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--medium-gray);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--light-gray);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--blue);
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--dark-gray);
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            color: var(--text-light);
+        }
+
+        .form-control:focus {
+            border-color: var(--blue);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(77, 171, 247, 0.2);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-light);
+            padding: 8px 15px;
+            border-radius: 30px;
+            background-color: var(--dark-gray);
+            transition: all 0.3s;
+        }
+
+        .radio-option:hover {
+            background-color: var(--light-gray);
+        }
+
+        .radio-option input[type="radio"] {
+            accent-color: var(--purple);
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Футер */
+        footer {
+            background: linear-gradient(135deg, var(--medium-gray), var(--dark-gray));
+            color: var(--text-light);
+            padding: 50px 0 20px;
+            margin-top: 50px;
+            border-top: 3px solid var(--purple);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            color: var(--blue);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: #ccc;
+            text-decoration: none;
+            transition: all 0.3s;
+            padding: 5px 0;
+            display: inline-block;
+            position: relative;
+        }
+
+        .footer-column a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: var(--accent);
+            padding-left: 10px;
+        }
+
+        .footer-column a:hover::after {
+            width: 100%;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--light-gray);
+            border-radius: 50%;
+            color: var(--text-light);
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--purple);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--light-gray);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 992px) {
+            .about-content, .contact-content {
+                flex-direction: column;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .form-container {
+                padding: 25px;
+            }
+
+            .about-image {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            section {
+                padding: 60px 0;
+            }
+
+            .hero {
+                padding: 70px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <div class="logo-text">
+                    <h1>Мир игрушек</h1>
+                    <p>Музей игрушек для детей и взрослых</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#about" class="active">О музее</a></li>
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                    <li><a href="#booking">Заявка</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Главный баннер -->
+    <section class="hero">
+        <div class="container">
+            <h2>Добро пожаловать в музей "Мир игрушек"!</h2>
+            <p>Откройте для себя волшебный мир детства через уникальную коллекцию игрушек разных эпох и культур. У нас будет интересно и детям, и взрослым!</p>
+            <a href="#booking" class="btn">Забронировать посещение</a>
+        </div>
+    </section>
+
+    <!-- О музее -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">О музее "Мир игрушек"</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>История и миссия</h3>
+                    <p>Музей "Мир игрушек" был основан в 2010 году энтузиастами-коллекционерами, которые хотели сохранить историю детских игрушек и показать, как они менялись на протяжении веков.</p>
+                    <p>Наша коллекция насчитывает более 5000 экспонатов: от древних глиняных фигурок до современных интерактивных роботов. Здесь вы увидите игрушки советской эпохи, европейские куклы XIX века, японские традиционные изделия и многое другое.</p>
+                    <p>Мы верим, что игрушки — это не просто развлечение, а важная часть культуры, отражающая ценности, технологии и мечты своего времени.</p>
+                    <p>Наш музей создан для всех возрастов: дети увидят, во что играли их родители и бабушки с дедушками, а взрослые с теплотой вспомнят своё детство.</p>
+                </div>
+                <div class="about-image">
+                    <div>
+                        <i class="fas fa-chess-queen"></i>
+                        <p>Уникальная коллекция игрушек</p>
+                        <p class="subtext">Более 5000 экспонатов со всего мира</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Услуги -->
+    <section id="services" style="background-color: var(--medium-gray);">
+        <div class="container">
+            <h2 class="section-title">Наши услуги</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Экскурсии</h3>
+                    <p>Обзорные и тематические экскурсии для детей и взрослых. Групповые и индивидуальные программы с опытными гидами.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-birthday-cake"></i>
+                    </div>
+                    <h3>Дни рождения</h3>
+                    <p>Организация незабываемых детских праздников в атмосфере сказки с играми, конкурсами и мастер-классами.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-hands"></i>
+                    </div>
+                    <h3>Мастер-классы</h3>
+                    <p>Учим создавать игрушки своими руками: от традиционных тряпичных кукол до простых механических моделей.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <h3>Школьные программы</h3>
+                    <p>Специальные образовательные программы для школьных групп, соответствующие учебным планам по истории и культуре.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contacts">
+        <div class="container">
+            <h2 class="section-title">Контакты и расположение</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Свяжитесь с нами</h3>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Адрес</h4>
+                            <p>г. Москва, ул. Игрушечная, д. 15</p>
+                            <p>Ближайшее метро: "Детский мир"</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Часы работы</h4>
+                            <p>Вторник - Воскресенье: 10:00 - 20:00</p>
+                            <p>Понедельник: выходной</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Телефоны</h4>
+                            <p>+7 (495) 123-45-67 - администратор</p>
+                            <p>+7 (495) 987-65-43 - экскурсионный отдел</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Электронная почта</h4>
+                            <p>info@mir-igrushek.ru</p>
+                            <p>booking@mir-igrushek.ru - для заявок</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="map">
+                    <div>
+                        <i class="fas fa-map-marked-alt" style="font-size: 4rem; margin-bottom: 20px; color: var(--purple);"></i>
+                        <p>Мы находимся в центре Москвы</p>
+                        <p style="font-size: 0.9rem; margin-top: 10px;">г. Москва, ул. Игрушечная, д. 15</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Форма заявки -->
+    <section id="booking" style="background-color: var(--medium-gray);">
+        <div class="container">
+            <h2 class="section-title">Заявка на посещение</h2>
+            <div class="form-container">
+                <form id="booking-form">
+                    <div class="form-group">
+                        <label for="name">ФИО *</label>
+                        <input type="text" id="name" class="form-control" placeholder="Введите ваше полное имя" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Телефон *</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="+7 (XXX) XXX-XX-XX" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Электронная почта</label>
+                        <input type="email" id="email" class="form-control" placeholder="example@mail.ru">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Тип посещения *</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="individual" name="visit-type" value="individual" checked>
+                                <label for="individual">Индивидуальное</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="group" name="visit-type" value="group">
+                                <label for="group">Групповое (от 10 человек)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="excursion" name="visit-type" value="excursion">
+                                <label for="excursion">С экскурсией</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Желаемая дата посещения *</label>
+                        <input type="date" id="date" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="guests">Количество гостей *</label>
+                        <input type="number" id="guests" class="form-control" min="1" max="50" value="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Дополнительные пожелания</label>
+                        <textarea id="message" class="form-control" rows="4" placeholder="Укажите возраст детей, особые пожелания и т.д."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn" style="width:100%;">Отправить заявку</button>
+
+                    <div class="form-footer">
+                        <p>После отправки заявки наш менеджер свяжется с вами в течение 24 часов для подтверждения.</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Музей "Мир игрушек"</h3>
+                    <p>Место, где оживают воспоминания и рождаются новые мечты. Мы храним историю игрушек для будущих поколений.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Быстрые ссылки</h3>
+                    <ul>
+                        <li><a href="#about">О музее</a></li>
+                        <li><a href="#services">Наши услуги</a></li>
+                        <li><a href="#contacts">Контакты</a></li>
+                        <li><a href="#booking">Заявка на посещение</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Полезная информация</h3>
+                    <ul>
+                        <li><a href="#">Правила посещения</a></li>
+                        <li><a href="#">Цены и льготы</a></li>
+                        <li><a href="#">Новости и события</a></li>
+                        <li><a href="#">Вакансии</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Подписаться на новости</h3>
+                    <p>Узнавайте первыми о новых выставках и мероприятиях музея.</p>
+                    <form style="margin-top:15px;">
+                        <input type="email" class="form-control" placeholder="Ваш email" style="margin-bottom:10px;">
+                        <button type="submit" class="btn" style="padding:10px 20px; font-size:0.9rem;">Подписаться</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2023 Музей игрушек "Мир игрушек". Все права защищены.</p>
+                <p>Сайт создан в образовательных целях</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Обработка формы
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Получаем значения из формы
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const date = document.getElementById('date').value;
+            const guests = document.getElementById('guests').value;
+
+            // Простая валидация
+            if(name && phone && date && guests) {
+                alert(`Спасибо, ${name}! Ваша заявка на ${date} для ${guests} гостей успешно отправлена. Мы свяжемся с вами по номеру ${phone} в ближайшее время.`);
+                document.getElementById('booking-form').reset();
+            } else {
+                alert('Пожалуйста, заполните все обязательные поля (отмечены *)');
+            }
+        });
+
+        // Установка минимальной даты - сегодня
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date').setAttribute('min', today);
+
+        // Плавная прокрутка для навигации
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                // Удаляем активный класс у всех кнопок
+                document.querySelectorAll('nav a').forEach(link => {
+                    link.classList.remove('active');
+                });
+
+                // Добавляем активный класс к текущей кнопке
+                this.classList.add('active');
+
+                const targetId = this.getAttribute('href');
+                if(targetId.startsWith('#')) {
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
